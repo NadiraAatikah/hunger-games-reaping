@@ -67,21 +67,21 @@ def cached_district(n_kids: int) -> pd.DataFrame:
 
 
 with st.expander("Tribute & District Parameters", expanded=True):
-  with st.form("reaping_form"):
-    c1, c2, c3 = st.columns(3)
-    name = c1.text_input("Name", value="Katniss")
-    age = c2.number_input("Age", min_value=12, max_value=18, value=16)
-    district_num = c3.selectbox("District", list(range(1, 13)), index=11)
+  
+  c1, c2, c3 = st.columns(3)
+  name = c1.text_input("Name", value="Katniss")
+  age = c2.number_input("Age", min_value=12, max_value=18, value=16)
+  district_num = c3.selectbox("District", list(range(1, 13)), index=11)
 
-    c4, c5, c6 = st.columns(3)
-    social_class = c4.selectbox("Class", ["Merchant", "Working", "Seam"], index=2)
-    family_size = c5.number_input("Household Size", 1, 10, 3)
-    n_kids = c6.number_input("Pool Size (12–18)", 50, 5000, 450, step=50)
+  c4, c5, c6 = st.columns(3)
+  social_class = c4.selectbox("Class", ["Merchant", "Working", "Seam"], index=2)
+  family_size = c5.number_input("Household Size", 1, 10, 3)
+  n_kids = c6.number_input("Pool Size (12–18)", 50, 5000, 450, step=50)
 
-    tesserae = st.slider(
-        "Tesserae / Year", 0, int(family_size), min(3, int(family_size))
-    )
-    st.form_submit_button("Compute Odds", type="primary")
+  tesserae = st.slider(
+      "Tesserae / Year", 0, int(family_size), min(3, int(family_size))
+  )
+    
 
 district = cached_district(n_kids)
 other_slips = int(district["slips"].sum())
